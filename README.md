@@ -1,6 +1,6 @@
 # Aakwanaamba Family Tree
 
-The Aakwanaamba family tree and family network: the zebra family. Every relative is a zebra with their own stripes, in a herd that grows upward from the oldest known ancestor under a Namibian sunset. The app also has member profiles and skills, chat, events and volunteering. It runs on Firebase and installs on Android, iPhone, iPad and computers.
+The family tree and family network of the Aakwanaamba, also known as Aakwandjamba: the elephant clan. Every relative is an elephant with their own ears and tusks, in a great acacia that grows upward from the oldest known ancestor at sunrise. The app also has member profiles and skills, chat, events and volunteering. It runs on Firebase and installs on Android, iPhone, iPad and computers.
 
 - **Open the app:** https://aakwanaamba-family-tree.web.app
 - **Guides & Android app (download page):** https://aakwanaamba-family-tree.web.app/guide/
@@ -24,7 +24,7 @@ The Aakwanaamba family tree and family network: the zebra family. Every relative
 
 ## Features
 
-- **Family tree** drawn with D3: pan, pinch and zoom; tap a zebra to open that person and fold out their children; plus an Outline view.
+- **Family tree** drawn with D3: pan, pinch and zoom; tap an elephant to open that person and fold out their children; plus an Outline view.
 - **Generations are not fixed.** The admin or an Onkungulu Yezimo can tap *Add an earlier generation* on the oldest person, and the new ancestor becomes the root. Every generation number below moves up by one.
 - **Roles:**
   - The admin.
@@ -43,12 +43,12 @@ The Aakwanaamba family tree and family network: the zebra family. Every relative
 | `docs/` | The web app (served by Firebase Hosting and GitHub Pages) |
 | `docs/js/app.js` | The whole app |
 | `docs/js/firebase-config.js` | Firebase web config and the photo gateway URL |
-| `docs/css/app.css` | Zebra and sunset theme, and the splash animation |
-| `docs/icons/` | Vector icons (`icon.svg`, `icon-maskable.svg`, `logo-mark.svg`) and PNG exports up to 2048 px |
+| `docs/css/app.css` | The elephant theme (charcoal, ivory, savanna gold) and the opening scene |
+| `docs/icons/`, `docs/img/` | App icons, the elephant in layers for the opening scene, the logo and the elephant-skin texture |
 | `firestore.rules` | Security rules |
 | `apps-script/Code.gs` | Photo gateway (Google Apps Script to a private Drive folder) |
-| `scripts/make_logo.py` | Draws the zebra logo and injects it into the splash |
-| `scripts/render_icons.py` | Renders the PNG icons from the SVGs |
+| `scripts/make_logo.py` | Makes all icons and layers from the family logo |
+| `guide/shots.py`, `guide/mock/` | Runs the app with an invented family: checks for errors and takes the guide screenshots |
 | `scripts/seed.js` | One-off import of `data.json` (not committed) |
 | `guide/build.py` | Builds the PDFs, cards, QR codes, WhatsApp messages and the download page. Screenshots in `guide/img` use a made-up example family. |
 

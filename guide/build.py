@@ -19,6 +19,8 @@ GUIDES = APP + '/guide/'
 OUT.mkdir(parents=True, exist_ok=True); TMP.mkdir(exist_ok=True)
 
 LOGO = (ROOT / 'docs/icons/icon-512.png').resolve().as_uri()
+ELE = (ROOT / 'docs/img/elephant.webp').resolve().as_uri()
+FULL = (ROOT / 'docs/img/logo-full.webp').resolve().as_uri()
 def img(name): return (SRC / 'img' / name).resolve().as_uri()
 def qr_svg(url, scale=10):
     q = segno.make(url, error='m')
@@ -43,9 +45,9 @@ a { color: #7d5a1e; text-decoration: none; font-weight: 600; }
 .cover .top img { width: 64pt; }
 .cover .brand { font-weight: 800; font-size: 14pt; letter-spacing: .02em; }
 .cover .brand small { display: block; font-weight: 500; font-size: 9pt; color: #5b6070; letter-spacing: 0; }
-.cover h1 { font-size: 34pt; margin-top: 40pt; }
+.cover .hero { margin: 10pt 0 0; text-align: center; } .cover .hero img { width: 96mm; } .cover h1 { font-family: Cinzel, serif; font-size: 31pt; margin-top: 14pt; letter-spacing: 0; }
 .cover .sub { font-size: 13pt; color: #5b6070; max-width: 120mm; }
-.cover .band { height: 6pt; width: 70pt; background: #c79a4b; border-radius: 3pt; margin: 14pt 0; }
+.cover .band { height: 4pt; width: 120pt; background: linear-gradient(90deg, #7d5a1e, #c79a4b 25%, #f3dca6 50%, #c79a4b 75%, #7d5a1e); border-radius: 3pt; margin: 14pt 0; }
 .cover .bottom { display: flex; gap: 16pt; align-items: center; border-top: 1px solid #e3e4e8; padding-top: 12pt; }
 .cover .bottom img { width: 88pt; height: 88pt; }
 .head { display: flex; align-items: center; gap: 10pt; border-bottom: 2px solid #7d5a1e; padding-bottom: 8pt; margin-bottom: 12pt; }
@@ -81,7 +83,7 @@ th { background: #f1f2f4; font-weight: 700; }
 .foot { margin-top: 14pt; border-top: 1px solid #e3e4e8; padding-top: 6pt; font-size: 8pt; color: #5b6070; }
 .tag { display: inline-block; font-size: 8pt; font-weight: 700; padding: 1pt 6pt; border-radius: 4pt; background: #f3ead6; color: #7d5a1e; }
 """
-FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
+FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
 
 def page(title, body):
     return f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{html.escape(title)}</title>{FONT}<style>{CSS}</style></head><body>{body}</body></html>'
@@ -91,7 +93,7 @@ def fig(name, cap, cls=''):
     return f'<figure class="fig {cls}"><img src="{img(name)}" alt=""><figcaption>{cap}</figcaption></figure>'
 def cover(title, sub, kind):
     return f'''<section class="cover"><div><div class="top"><img src="{LOGO}" alt=""><div class="brand">AAKWANAAMBA<small>Family Tree &amp; Family Network</small></div></div>
-      <h1>{title}</h1><div class="band"></div><p class="sub">{sub}</p></div>
+      <div class="hero"><img src="{FULL}" alt=""></div><h1>{title}</h1><div class="band"></div><p class="sub">{sub}</p></div>
       <div class="bottom"><img src="{qr_svg(APP)}" alt=""><div><strong>Open the app</strong><br>Scan with your phone camera, or visit<br><a href="{APP}">{APP_SHORT}</a><br><span class="small">{kind} · All guides: {APP_SHORT}/guide</span></div></div></section>'''
 FOOT = f'<p class="foot">Aakwanaamba Family Tree · {APP_SHORT} · Guides and the Android app: {APP_SHORT}/guide · Questions? Use “Share family news with the admin” at the bottom of the app.</p>'
 
@@ -138,7 +140,7 @@ share your skills, find relatives who can help, chat, and organise family events
 <h2>3 · Use the app</h2>
 <ul>
 <li><strong>Overview</strong>: family numbers and charts, who is online.</li>
-<li><strong>Family tree</strong>: drawn as a herd of zebras. Tap a zebra head to see that person’s children; drag to move; pinch or <span class="ui">+</span>/<span class="ui">−</span> to zoom.</li>
+<li><strong>Family tree</strong>: drawn as a great acacia full of elephants. Tap an elephant to see that person’s children; drag to move; pinch or <span class="ui">+</span>/<span class="ui">−</span> to zoom.</li>
 <li><strong>Add child</strong>: open your own name → <span class="ui">Add child</span>.</li>
 <li><strong>My profile</strong>: your work, skills, business, and whether you can help.</li>
 <li><strong>People</strong>: find a plumber, a teacher, a pharmacy, or someone looking for work.</li>
@@ -225,8 +227,8 @@ While you wait, the yellow bar at the top says your request is waiting. If it ta
 
 <h2>7 · The family tree</h2>
 <div class="grid2"><div>
-<p>The tree is drawn as a <strong>herd of zebras</strong> at sunset: the oldest ancestor stands at the bottom on the sand, and each generation grows upward along striped branches. Every <strong>striped zebra head is a person</strong>, with a name card underneath. Like real zebras, no two people have the same stripes.</p>
-<ul><li><strong>Tap</strong> a zebra head or name to open that person and show their children. An orange number shows how many children are folded away.</li>
+<p>The tree is drawn as a <strong>great acacia at sunrise</strong>: the oldest ancestor stands at the bottom on the earth, and each generation grows upward along branches ringed like an elephant’s trunk. Every <strong>elephant is a person</strong>, with a name card underneath. No two have the same ears and tusks. The elders are the biggest, and the youngest are calves.</p>
+<ul><li><strong>Tap</strong> an elephant or a name to open that person and show their children. A gold number shows how many children are folded away.</li>
 <li><strong>Drag</strong> to move around; <strong>pinch</strong> or use <span class="ui">+</span>/<span class="ui">−</span> to zoom.</li>
 <li>Generations are counted from the oldest known ancestor. When an older ancestor is added, every generation number moves up by one.</li>
 <li><span class="ui">⛶</span> fits the whole open tree on screen; the last button folds everything back to the first generations.</li>
@@ -234,7 +236,7 @@ While you wait, the yellow bar at the top says your request is waiting. If it ta
 <li><strong>Outline</strong> (next to Tree) shows the same family as an indented list, easy for reading and for screen readers.</li>
 <li><strong>Search</strong> (top) finds anyone by name.</li>
 <li>Relatives who have passed away appear in <strong>grey</strong> with a dark card and a † sign.</li></ul>
-</div><div>{fig('phone-tree.png', 'The family tree as a herd of zebras', 'tall')}</div></div>
+</div><div>{fig('phone-tree.png', 'The family tree: an acacia full of elephants', 'tall')}</div></div>
 <div class="grid2">{fig('search.png', 'Search for any name')}{fig('memorial.png', 'Remembering relatives who have passed away')}</div>
 
 <h2>8 · A person’s card</h2>
@@ -395,7 +397,7 @@ install = head('Installing the app', 'Android · iPhone · iPad · Mac · Window
 <ol class="steps"><li>Open <a href="{APP}">{APP_SHORT}</a> in <strong>Safari</strong> (on iOS 16.4 and newer Chrome also works).</li>
 <li>Tap the <strong>Share</strong> button <span class="ui">⬆</span> (bottom of the screen on iPhone, top on iPad).</li>
 <li>Scroll down and tap <span class="ui">Add to Home Screen</span>.</li>
-<li>Keep the name “Aakwanaamba” and tap <span class="ui">Add</span>. The zebra icon appears on your home screen.</li></ol>
+<li>Keep the name “Aakwanaamba” and tap <span class="ui">Add</span>. The elephant icon appears on your home screen.</li></ol>
 <h2>Mac</h2>
 <ul><li><strong>Safari</strong> (macOS Sonoma or newer): open the site → menu <span class="ui">File</span> → <span class="ui">Add to Dock</span> → <span class="ui">Add</span>. It opens from the Dock and Launchpad.</li>
 <li><strong>Chrome</strong>: ⋮ → <span class="ui">Cast, save and share</span> → <span class="ui">Install page as app</span>.</li></ul>
@@ -467,12 +469,12 @@ CARD_CSS = """html,body{margin:0;width:1080px;height:1350px;background:#fff;font
 .k{position:relative;height:1350px;display:flex;flex-direction:column}
 .top{display:flex;align-items:center;gap:20px;padding:56px 70px 0}.top img{width:92px;height:92px}
 .brand{font-weight:800;letter-spacing:.2em;font-size:26px}.brand small{display:block;letter-spacing:.02em;font-weight:500;color:#5b6070;font-size:22px;margin-top:4px}
-h1{font-size:76px;line-height:1.02;letter-spacing:-.03em;margin:44px 70px 16px;font-weight:800}h1 em{font-style:normal;color:#7d5a1e}
+body::after{content:'';position:absolute;right:44px;top:18px;width:200px;height:177px;background:url('__ELE__') center/contain no-repeat}h1{font-size:76px;line-height:1.02;letter-spacing:-.03em;margin:44px 70px 16px;font-weight:800;position:relative;z-index:2}h1 em{font-style:normal;color:#7d5a1e}
 .lead{font-size:31px;line-height:1.4;color:#3d4250;margin:0 70px 34px}
 .rows{margin:0 70px;display:flex;flex-direction:column;gap:20px}
 .r{display:flex;gap:24px;align-items:center}.ic{flex:none;width:84px;height:84px;border-radius:24px;display:grid;place-items:center;font-size:44px;background:#f1f8f3}
 .r>div>b{display:block;font-size:33px;letter-spacing:-.01em}.r span{font-size:26px;color:#5b6070;line-height:1.35}
-.foot{margin-top:auto;background:#7d5a1e;color:#fff;display:flex;align-items:center;gap:30px;padding:34px 70px}
+.foot{margin-top:auto;background:#25261f;border-top:8px solid #c79a4b;color:#fff;display:flex;align-items:center;gap:30px;padding:34px 70px}
 .foot .q{width:150px;height:150px;background:#fff;padding:10px;border-radius:14px;flex:none}
 .foot b{font-size:34px;display:block}.foot span{font-size:25px;opacity:.9;line-height:1.4;display:block;margin-top:6px}.foot u{text-decoration:none;font-weight:700;color:#ffe08a}
 .story{margin:0 70px;background:#fbf6e9;border:2px solid #f0dfae;border-radius:28px;padding:26px 34px;font-size:28px;line-height:1.42}
@@ -523,7 +525,7 @@ CARDS = {
 {card_foot('Guides & Android app', f'<u>{APP_SHORT}/guide</u><br>Step-by-step guides and ready WhatsApp messages.')}''',
 }
 for name, body in CARDS.items():
-    (TMP / f'{name}.html').write_text(f'<!DOCTYPE html><html><head><meta charset="utf-8">{FONT}<style>{CARD_CSS}</style></head><body><div class="k">{body}</div></body></html>', encoding='utf-8')
+    (TMP / f'{name}.html').write_text(f'<!DOCTYPE html><html><head><meta charset="utf-8">{FONT}<style>{CARD_CSS.replace('__ELE__', ELE)}</style></head><body><div class="k">{body}</div></body></html>', encoding='utf-8')
     subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--window-size=1080,1350', '--virtual-time-budget=6000',
                     f'--screenshot={OUT / (name + ".png")}', (TMP / f'{name}.html').resolve().as_uri()], check=True, capture_output=True)
 print('explainer cards done')
