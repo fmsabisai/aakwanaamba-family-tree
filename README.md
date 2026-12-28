@@ -63,4 +63,4 @@ The Android app is a Trusted Web Activity built with Bubblewrap; package `app.we
 
 ## Photos
 
-Photos go through the Apps Script gateway into a private Google Drive folder. Until it is deployed and `PHOTO_API` is set in `docs/js/firebase-config.js`, the app shows "Photo storage is being connected by the admin".
+Photos go through the Apps Script gateway into a private Google Drive folder. The script checks who is asking before every upload, view and removal. `PHOTO_API` in `docs/js/firebase-config.js` holds its address; after editing `apps-script/Code.gs`, publish it as a new version of the same deployment so the address stays the same.
