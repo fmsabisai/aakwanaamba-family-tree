@@ -22,6 +22,7 @@ say('Preparing the video…');b.disabled=true;try{const r=await fetch(b.dataset.
 if(!navigator.canShare)document.querySelectorAll('[data-src]').forEach(b=>b.remove());document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>o!==v&&o.pause())));"""
 def size(n):
     p = OUT.parent / 'downloads/videos' / n; return f'{p.stat().st_size / 1e6:.0f} MB' if p.exists() else ''
+def ready(): return all((OUT.parent / 'downloads/videos' / f'{SLUG}-{f[0]}.mp4').exists() for f in FILMS)   # the page appears only once the films exist
 def build():
     films = ''.join(f'''<section class="film"><video controls playsinline preload="none" poster="{BASE}{SLUG}-{f}.jpg" src="{BASE}{SLUG}-{f}-small.mp4"></video><h2>{t}</h2><p>{d}</p>
 <button class="btn" data-src="{BASE}{SLUG}-{f}-small.mp4" data-name="{SLUG}-{f}.mp4">Send on WhatsApp</button><a class="btn ghost" href="{BASE}{SLUG}-{f}-small.mp4" download>Download, saves data ({size(f"{SLUG}-{f}-small.mp4")})</a><a class="btn ghost" href="{BASE}{SLUG}-{f}.mp4" download>Download Full HD ({size(f"{SLUG}-{f}.mp4")})</a><button class="btn ghost" data-copy>Copy the message</button><template>{html.escape(m)}</template></section>''' for f, t, d, m in FILMS)
