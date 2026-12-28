@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.web.aakwanaamba_family_tree.twa",
+    "sha256_cert_fingerprints": ["EE:37:FF:83:27:80:8A:10:92:6E:0D:F0:D8:80:0F:6C:45:E9:15:0A:48:3E:50:D7:BA:C1:76:4E:1C:EB:65:D7"]
+  }
+}]
