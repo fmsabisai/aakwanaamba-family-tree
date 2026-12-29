@@ -1,5 +1,5 @@
 // Network-first service worker: always fresh when online, works offline from cache.
-const CACHE = 'aakwanaamba-v3';
+const CACHE = 'aakwanaamba-v4';
 const SHELL = ['./', 'index.html', 'css/app.css', 'css/ui.css', 'js/app.js', 'js/ui.js', 'js/print.js', 'js/firebase-config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'img/ele-body.webp', 'img/ele-ear-l.webp', 'img/ele-ear-r.webp'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('aakwanaamba-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
